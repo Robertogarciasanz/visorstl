@@ -281,16 +281,16 @@ async function descargaSTL(p, e) {
   guarda(new Blob([buf], { type: 'model/stl' }), p.id + (e === 1 ? '' : '_1a' + e) + '.stl');
 }
 let avisoCont = null;
-function conAviso(accion) {                      // muestra el aviso una vez por sesion y luego descarga
-  if (sessionStorage.getItem('avisado')) return accion();
-  avisoCont = accion; $('#aviso').hidden = false;
+const CULTS = 'https://cults3d.com/es/modelo-3d/juegos/complete-bicycle-3d-model-113-printable-parts';
+function conAviso(accion) {                      // las descargas ya no son gratis: aviso y enlace a Cults3D
+  avisoCont = null; $('#aviso').hidden = false;
 }
-$('#avOk').onclick = () => { sessionStorage.setItem('avisado', '1'); $('#aviso').hidden = true; const a = avisoCont; avisoCont = null; a && a(); };
+$('#avOk').onclick = () => { $('#aviso').hidden = true; window.open(CULTS, '_blank', 'noopener'); };
 $('#avNo').onclick = () => { $('#aviso').hidden = true; avisoCont = null; };
 $('#avMejora').onclick = () => { sessionStorage.setItem('avisado', '1'); $('#aviso').hidden = true; avisoCont = null; $('#subirBtn').click(); };
 document.addEventListener('click', (e) => {         // enlaces de descarga (zip, SolidWorks, bici completa)
   const a = e.target.closest('a[download], a.dl, a[href$=".zip"], a[href$=".SLDPRT"]');
-  if (!a || sessionStorage.getItem('avisado')) return;
+  if (!a) return;
   e.preventDefault(); conAviso(() => { const b = Object.assign(document.createElement('a'), { href: a.href, download: a.getAttribute('download') ?? '' }); document.body.append(b); b.click(); b.remove(); });
 });
 function guarda(blob, nombre) {
@@ -401,7 +401,7 @@ $('#planosBtn').onclick = (e) => {
 function bajaPlano(p) {
   if (!p.pdf) { avisoPl.textContent = `«${p.nombre}» no tiene plano (pieza comercial o de serie). Prueba con otra.`; return; }
   avisoPl.textContent = `Descargando el plano de «${p.nombre}». Toca otra pieza o pulsa «Salir de planos».`;
-  conAviso(() => { const a = Object.assign(document.createElement('a'), { href: p.pdf, download: p.pdf.split('/').pop() }); document.body.append(a); a.click(); a.remove(); });
+  { const a = Object.assign(document.createElement('a'), { href: p.pdf, target: '_blank', rel: 'noopener' }); document.body.append(a); a.click(); a.remove(); }   // los planos PDF se siguen viendo gratis
 }
 canvas.addEventListener('pointermove', (e) => {          // resalta la pieza que hay debajo del dedo o ratón
   if (!modoPlanos || e.buttons || performance.now() - ultHover < 50) return;
@@ -599,7 +599,7 @@ $('#ctlBtn').onclick = () => document.body.classList.toggle('ctl');
 (() => {
   const D = $('#descargas'), porC = {};
   unicas.forEach((p) => (porC[p.conjunto] ||= []).push(p));
-  D.innerHTML = '<h2>Paquetes completos</h2><div class="zips">' + datos.descargas.map(([f, t]) => `<a class="btn p dl" href="../descargas/bici/${f}" download>⬇ ${t}</a>`).join('') + '<a class="btn" href="#" id="csv2">Lista de piezas (CSV)</a></div><h2>Piezas sueltas</h2>';
+  D.innerHTML = '<h2>Paquetes completos</h2><div class="zips">' + `<a class="btn p" href="${CULTS}" target="_blank" rel="noopener">🛒 Comprar los STL de la bici en Cults3D</a>` + '<a class="btn" href="#" id="csv2">Lista de piezas (CSV)</a></div><h2>Piezas sueltas</h2>';
   const PRINCIPAL = { 'Rueda delantera': 'Rueda delantera', 'Rueda trasera': 'Rueda trasera', 'Cuadro y frenos traseros': 'Cuadro' };
   const fila = (p, neg) => {
     const r = document.createElement('div'); r.className = 'fd';
