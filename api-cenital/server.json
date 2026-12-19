@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Robertogarciasanz/cenital-bici-3d",
+  "title": "Cenital: bicicleta de carretera en 3D",
+  "description": "113 piezas de una bicicleta en 3D (SolidWorks): catálogo gratis, ficha técnica e impresión 3D con pago x402.",
+  "repository": {
+    "url": "https://github.com/Robertogarciasanz/visorstl",
+    "source": "github",
+    "subfolder": "api-cenital"
+  },
+  "websiteUrl": "https://cenital.org/bici/",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.cenital.org/mcp"
+    }
+  ]
+}

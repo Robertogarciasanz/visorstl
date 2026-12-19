@@ -1,0 +1,42 @@
+# Configuración del Worker de la API de la bici en 3D de cenital.org (ver LEEME.md)
+name = "cenital-api-bici"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+# Dirección de la API: api.cenital.org (antes la servía el worker de
+# obratudela; ahora cada web tiene el suyo). Se mantiene también workers.dev.
+workers_dev = true
+
+routes = [
+  { pattern = "api.cenital.org", custom_domain = true }
+]
+
+# Registro de peticiones (Workers Logs): Cloudflare → Workers → cenital-api-bici → Registros
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[vars]
+# Interruptor general. "no" = no cobra ni sirve datos de pago.
+PAGOS_ACTIVOS = "si"
+
+# Dirección de cobro (wallet propia, empieza por 0x). NO se escribe aquí,
+# porque este repositorio es público. Se guarda aparte:
+#   - en el ordenador: archivo api-cenital/.dev.vars (Git lo ignora)
+#   - en Cloudflare:   npx wrangler secret put COBRAR_A
+# Si no está puesta, el cobro queda apagado.
+
+# Red de pago:
+#   "eip155:84532" = Base Sepolia, red de PRUEBAS (dinero ficticio)
+#   "eip155:8453"  = Base, red REAL (dinero de verdad)
+RED = "eip155:8453"
+
+# Facilitador que comprueba y liquida los pagos (PayAI, sin clave)
+FACILITADOR = "https://facilitator.payai.network"
+
+# Precios en dólares (USDC)
+PRECIO_PIEZA = "0.01"
+PRECIO_IMPRESION = "0.05"
+
+# Datos de las piezas (los publica la propia web en public/bici/datos.json)
+URL_BICI = "https://cenital.org/bici/datos.json"
