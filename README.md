@@ -7,6 +7,7 @@ Visor y simulador de archivos 3D (Elegoo Centuri Carbon), publicado en [cenital.
 - **Portada** (`index.html`): redirige a la bicicleta en 3D, `/bici/` (`public/bici/`).
 - **Otras piezas y visor de STL** en `/visor/` (`visor/index.html`, código en `src/`). Hecho con React, Vite y three.js.
 - **Documentación DNS** de cenital.org en `docs/dns-cenital.org.txt`.
+- **API para agentes de IA** (`api-cenital/`): Cloudflare Worker en `api.cenital.org` que vende la ficha técnica y el cálculo de impresión de cada pieza con pago x402. Se despliega aparte con `npx wrangler deploy` (ver `api-cenital/LEEME.md`), no con GitHub Pages.
 
 ## Desarrollo
 
