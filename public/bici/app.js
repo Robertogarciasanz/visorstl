@@ -9,7 +9,7 @@ const RUTA = {"z":272.51,"L":1452.3,"p":[[966.3,459.0],[963.0,462.7],[959.5,466.
 const COLOR = { fijo: 0x3f8f52, direccion: 0x8a94a1, rueda_delantera: 0x2b2f36, rueda_trasera: 0x2b2f36, pedalier: 0xaab0b8, cadena: 0x6c727a };
 // color propio de cada pieza: cada pieza distinta (por nombre) con su tono, repartidos con el angulo aureo
 // para que dos piezas seguidas nunca se parezcan; el cuadro siempre verde y las gomas/punos negros
-const FIJOS = [[/^Cuadro/, 0x2e7d43], [/Goma|Puno/, 0x222222]];
+const FIJOS = [[/^Cuadro/, 0x2e7d43], [/Goma|Puno/, 0x222222], [/^Freno_Funda/, 0x2c2c2e], [/^Freno_(Cable|Muelle)/, 0xc9cdd3], [/^Freno_Soporte_soldado_al_tirante/, 0x2e7d43]];
 const BASES = [...new Set(datos.piezas.map((p) => p.id.replace(/_\d+$/, '')))].sort();
 const colorDe = (p) => {
   const base = p.id.replace(/_\d+$/, '');
@@ -93,6 +93,8 @@ for (const [n, [ref, padre, ids]] of Object.entries(SUB)) {
   G[n] = { eje: { punto: c, direccion: [0, 0, 1] } };
   crear(n, padre); ids.forEach((id) => (PIV[id] = n));
 }
+// frenos: cada maneta mueve su cable, el yugo, los dos brazos con sus gomas y el cable transversal (mismo mecanismo que en SolidWorks)
+for (const f of datos.frenos.ejes) { G[f.id] = { eje: { punto: f.punto, direccion: f.eje } }; crear(f.id, f.padre); f.base = pivotes[f.id].obj.position.clone(); }
 const pivDe = (p) => pivotes[PIV[p.id] || p.grupo];
 
 // ---------- volumen, material y corte ----------
@@ -154,7 +156,7 @@ function mueveCadena() {                                // el avance de la caden
 // ---------- carga de piezas ----------
 const loader = new STLLoader();
 const piezas = datos.piezas;
-// piezas repetidas (p. ej. el freno trasero, igual que el delantero): se ven una sola vez en las listas, con su cantidad
+// piezas repetidas (p. ej. el freno trasero, casi igual que el delantero): se ven una sola vez en las listas, con su cantidad
 const unicas = piezas.filter((p) => !p.copia_de);
 const cant = (p) => (p.cantidad > 1 ? ' ×' + p.cantidad : '');
 const malla = {};                          // id -> Mesh
@@ -174,6 +176,7 @@ function cargar(p) {
     pv.obj.add(m);
     malla[p.id] = m;
     if (esCad) { cadenaObj = m; mueveCadena(); }
+    if (p.id === 'Freno_Funda_del_freno_trasero_1') { fundaObj = m; fundaAng = 0; doblaFunda(); }
     if (typeof sel !== 'undefined' && sel) aplica(sel, null);
     if (typeof explo !== 'undefined' && explo) reposiciona();
     const it = document.querySelector('.it[data-id="' + p.id + '"]'); if (it) it.classList.remove('espera');
@@ -240,7 +243,7 @@ function elegir(id, enfocar) {
   document.querySelectorAll('.it').forEach((e) => e.classList.toggle('sel', e.dataset.id === id));
   document.querySelector('.it.sel')?.closest('details')?.setAttribute('open', '');
   const ficha = $('#ficha');
-  if (!id) { ficha.innerHTML = '<div class="m">Pulsa una pieza de la lista, o en la bici, para ver sus medidas y descargarla: STL para imprimir, plano PDF y archivo de SolidWorks para modificarla. Arrastra una biela o un pedal para mover la bici.</div>'; return; }
+  if (!id) { ficha.innerHTML = '<div class="m">Pulsa una pieza de la lista, o en la bici, para ver sus medidas y descargarla: STL para imprimir, plano PDF y archivo de SolidWorks para modificarla. Mantén pulsada una maneta para frenar. Arrastra una biela o un pedal para mover la bici.</div>'; return; }
   const p = piezas.find((x) => x.id === id);
   const d = p.caja.map((v) => v / escala);
   const cabe = d.every((v) => v <= CAMA);
@@ -343,7 +346,7 @@ const ray = new THREE.Raycaster(), pt = new THREE.Vector2();
 let down = null;
 canvas.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; });
 canvas.addEventListener('pointerup', (e) => {
-  if (arrastre || !down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return;
+  if (tira || arrastre || !down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return;
   const r = canvas.getBoundingClientRect();
   pt.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(pt, camera);
@@ -427,6 +430,10 @@ function reposiciona() {
 const PLATO = 52, PINON = 19, ROLDANA = 11;
 const D_RUEDA = (datos.piezas.find((p) => p.id === 'Rueda_delantera_1')?.caja[0] || 667.8) / 1000;   // m
 let dirAng = 0, pedAng = 0, ruedaAng = 0, ruedaVel = 0;
+// Frenos: f.v es lo apretada que va la maneta (0 suelta, 1 a fondo) y f.pide lo que se le pide con el dedo, el botón o la tecla
+const frenos = { d: { v: 0, pide: 0 }, t: { v: 0, pide: 0 } };
+const TOCA = 0.97;                                   // a partir de aquí las gomas tocan la llanta
+let fundaObj = null, fundaAng = 0;
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let anima = !quieto;                                 // pedalea sola al abrir la página
 const rpm = () => +$('#cad').value;
@@ -443,6 +450,27 @@ function avanza(d) {                                 // d: giro de los pedales e
   pedAng += d;
   if (d > 0) ruedaAng += d * PLATO / PINON;          // rueda libre: hacia atrás no arrastra la rueda
 }
+function mueveFrenos() {
+  for (const f of datos.frenos.ejes) {
+    const g = datos.frenos.recorrido * frenos[f.freno].v, pv = pivotes[f.id];     // g: grados de la maneta
+    if (f.avance) pv.obj.position.copy(f.base).addScaledVector(pv.eje, f.avance * g);
+    else pv.obj.quaternion.setFromAxisAngle(pv.eje, f.giro * g * Math.PI / 180);
+  }
+}
+function doblaFunda() {                               // la funda trasera va del manillar al cuadro: al girar la dirección se dobla
+  if (!fundaObj || fundaAng === dirAng) return;
+  fundaAng = dirAng;
+  const at = fundaObj.geometry.attributes, pv = pivotes.direccion, v = new THREE.Vector3(), q = new THREE.Quaternion();
+  const p0 = (fundaObj.userData.p0 ||= at.position.array.slice()), n0 = (fundaObj.userData.n0 ||= at.normal.array.slice());
+  for (let i = 0; i < at.position.count; i++) {
+    const w = THREE.MathUtils.smoothstep(p0[3 * i], 1085, 1285);
+    if (!w && !dirAng) { at.position.setXYZ(i, p0[3 * i], p0[3 * i + 1], p0[3 * i + 2]); continue; }
+    q.setFromAxisAngle(pv.eje, dirAng * w);
+    v.fromArray(p0, 3 * i).sub(pv.mundo).applyQuaternion(q).add(pv.mundo); at.position.setXYZ(i, v.x, v.y, v.z);
+    v.fromArray(n0, 3 * i).applyQuaternion(q); at.normal.setXYZ(i, v.x, v.y, v.z);
+  }
+  at.position.needsUpdate = at.normal.needsUpdate = true; fundaObj.geometry.computeBoundingSphere();
+}
 const gira = (n, a) => pivotes[n] && pivotes[n].obj.quaternion.setFromAxisAngle(pivotes[n].eje, a);
 function mueve() {
   gira('direccion', dirAng);
@@ -452,12 +480,36 @@ function mueve() {
   gira('roldana_1', -cadena / ROLDANA); gira('roldana_2', cadena / ROLDANA);   // la superior toca la cadena por el otro lado: gira al revés
   gira('rueda_trasera', -ruedaAng);
   gira('rueda_delantera', -ruedaAng);                // gira sobre su eje, que además gira con la dirección
+  mueveFrenos(); doblaFunda();
   mueveCadena();                                       // la cadena sigue el giro de los pedales (adelante y atrás)
 }
 mueve();
 
 // ---------- arrastrar los pedales con el ratón o el dedo ----------
 const esPedalier = (m) => m.userData.p.grupo === 'pedalier';
+const frenoDe = (m) => /^palanca_/.test(m.userData.p.grupo) ? m.userData.p.grupo.slice(-1) : /^Freno_Cuerpo_de_la_maneta/.test(m.userData.p.id) ? (m.userData.p.centro[2] > 229 ? 't' : 'd') : null;
+let tira = null;                                      // maneta agarrada: {f, t, x, y, id}
+let seguia = false;                                   // si pedaleaba sola antes de frenar, al soltar sigue
+function aprieta(f) {
+  if (anima) { ruedaVel = rpm() / 60 * 2 * Math.PI * PLATO / PINON; anima = false; seguia = true; botonPedal(); }
+  frenos[f].pide = 1; $(f === 'd' ? '#frenoD' : '#frenoT').classList.add('on');
+}
+function suelta(f) {
+  frenos[f].pide = 0; $(f === 'd' ? '#frenoD' : '#frenoT').classList.remove('on');
+  if (seguia && !frenos.d.pide && !frenos.t.pide) { seguia = false; anima = true; botonPedal(); }
+}
+for (const [id, f] of [['#frenoD', 'd'], ['#frenoT', 't']]) {
+  const b = $(id);
+  b.addEventListener('pointerdown', (e) => { if (e.button > 0) return; b.setPointerCapture(e.pointerId); aprieta(f); });
+  for (const ev of ['pointerup', 'pointercancel', 'blur']) b.addEventListener(ev, () => { if (frenos[f].pide) suelta(f); });
+  b.addEventListener('contextmenu', (e) => e.preventDefault());
+  b.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) aprieta(f); } });
+  b.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') suelta(f); });
+}
+const TECLA = { d: 'd', t: 't' };
+addEventListener('keydown', (e) => { const f = TECLA[e.key.toLowerCase()]; if (f && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) aprieta(f); });
+addEventListener('keyup', (e) => { const f = TECLA[e.key.toLowerCase()]; if (f && frenos[f].pide) suelta(f); });
+addEventListener('blur', () => { for (const f of ['d', 't']) if (frenos[f].pide) suelta(f); });
 const planoBiela = new THREE.Plane(), tocado = new THREE.Vector3();
 let arrastre = null;                                  // {ang, t, x, y, movido, id}
 function rayoDe(e) {
@@ -478,6 +530,11 @@ canvas.parentElement.addEventListener('pointerdown', (e) => {   // fase de captu
   rayoDe(e);
   const visibles = Object.values(malla).filter((m) => m.material.opacity > 0.5 || !sel);
   const h = ray.intersectObjects(visibles, false)[0];
+  const fr = h && frenoDe(h.object);
+  if (fr) {                                             // maneta agarrada: frena mientras no se suelte
+    e.stopPropagation(); canvas.setPointerCapture(e.pointerId);
+    tira = { f: fr, t: performance.now(), id: h.object.userData.p.id }; aprieta(fr); canvas.style.cursor = 'grabbing'; return;
+  }
   if (!h || !esPedalier(h.object)) return;
   const a = anguloBiela(e); if (a === null) return;
   e.stopPropagation();
@@ -487,10 +544,11 @@ canvas.parentElement.addEventListener('pointerdown', (e) => {   // fase de captu
   ruedaVel = 0; canvas.style.cursor = 'grabbing';
 }, true);
 canvas.addEventListener('pointermove', (e) => {
+  if (tira) return;
   if (!arrastre) {                                      // mano encima de bielas y pedales
     if (medir || modoPlanos || e.buttons) return;
     rayoDe(e);
-    const h = ray.intersectObjects(Object.values(malla).filter(esPedalier), false)[0];
+    const h = ray.intersectObjects(Object.values(malla).filter((m) => esPedalier(m) || frenoDe(m)), false)[0];
     canvas.style.cursor = h ? 'grab' : '';
     return;
   }
@@ -504,6 +562,11 @@ canvas.addEventListener('pointermove', (e) => {
   mueve(); pintaVel();
 });
 function sueltaPedal(e) {
+  if (tira) {
+    const t = tira; tira = null; suelta(t.f); canvas.style.cursor = 'grab'; down = null;
+    if (e.type === 'pointerup' && performance.now() - t.t < 220) { elegir(t.id, false); menuPieza(malla[t.id].userData.p, e.clientX, e.clientY); }   // toque corto: menú de la pieza
+    return;
+  }
   if (!arrastre) return;
   if (!arrastre.movido) { elegir(arrastre.id, false); menuPieza(malla[arrastre.id].userData.p, e.clientX, e.clientY); }   // un clic sin mover: menú de la pieza
   if (performance.now() - arrastre.t > 120) ruedaVel = 0;
@@ -580,12 +643,20 @@ function anotaPunto(w) {
 // ---------- vistas ----------
 let vistaAct = 'iso';
 function vista(v) {
+  if (v === 'frd' || v === 'frt') {                     // de cerca, para ver trabajar las gomas; centrado en el hueco que deja libre el panel
+    vistaAct = v;
+    const pv = pivotes[v === 'frd' ? 'brazo_d_d' : 'brazo_d_t'].mundo, s = v === 'frd' ? 1 : -1, b = $('.barra'), alto = canvas.clientHeight || 1;
+    const tapa = b.offsetHeight ? Math.min(0.75, (canvas.getBoundingClientRect().bottom - b.getBoundingClientRect().top) / alto) : 0;
+    const dir = new THREE.Vector3(s * 620, 190, 330).normalize(), d = 420 * Math.max(1, 0.8 / camera.aspect) / (1 - tapa);
+    const baja = tapa * d * Math.tan(camera.fov * Math.PI / 360);
+    controls.target.set(pv.x, pv.y + 15 - baja, centro.z); camera.position.copy(controls.target).addScaledVector(dir, d); return;
+  }
   vistaAct = v;
   const d = 2600 * Math.max(1, 1.05 / (camera.aspect || 1.5)), t = centro.clone();
   const pos = { lat: [0, 0, d], fre: [d, 0, 0], pla: [0, d, 0.01], iso: [d * 0.55, d * 0.35, d * 0.85] }[v];
   controls.target.copy(t); camera.position.set(t.x + pos[0], t.y + pos[1], t.z + pos[2]);
 }
-document.querySelectorAll('[data-v]').forEach((b) => (b.onclick = () => vista(b.dataset.v)));
+document.querySelectorAll('[data-v]').forEach((b) => (b.onclick = () => { if (b.dataset.v !== 'fren') return vista(b.dataset.v); if (sel) elegir(null); vista(vistaAct === 'frd' ? 'frt' : 'frd'); }));
 vista('iso');
 
 // ---------- pestañas (móvil) y descargas desplegables ----------
@@ -657,13 +728,20 @@ addEventListener('resize', ajusta2); ajusta2();
 let t0 = performance.now();
 renderer.setAnimationLoop((t) => {
   const dt = Math.min((t - t0) / 1000, 0.1); t0 = t;
+  for (const f of Object.values(frenos)) {               // la maneta va a donde se le pide; al soltarla la devuelven los muelles
+    if (f.v === f.pide) continue;
+    f.v = f.pide > f.v ? Math.min(f.pide, f.v + dt / 0.35) : Math.max(f.pide, f.v - dt / 0.25);
+    if (!anima) mueve();
+  }
+  const agarran = (frenos.d.v > TOCA) + (frenos.t.v > TOCA);
+  if (agarran && !anima && !arrastre) ruedaVel = Math.max(0, ruedaVel - dt * 11 * agarran);      // las gomas aprietan la llanta
   if (anima) { avanza(dt * rpm() / 60 * 2 * Math.PI); mueve(); }
   else if (!arrastre && ruedaVel > 0.05) {               // la bici sigue rodando y se va frenando
     ruedaAng += ruedaVel * dt; ruedaVel *= Math.exp(-dt / 2.5); mueve(); pintaVel();
-  } else if (!arrastre && ruedaVel) { ruedaVel = 0; pintaVel(); }
+  } else if (!arrastre && (ruedaVel || agarran)) { ruedaVel = 0; pintaVel(); }
   controls.update(); renderer.render(scene, camera);
 });
 pintaLista(); pintaCesta(); botonPedal();
 arranca();
 const h = /pieza=([\w]+)/.exec(location.hash); if (h && piezas.some((p) => p.id === h[1])) elegir(h[1], true);
-window.__bici = { elegir, vista, malla, pivotes, camera, controls, avanza, mueve, estado: () => ({ pedAng, ruedaAng, anima }) };
+window.__bici = { elegir, vista, frenos, aprieta, suelta, malla, pivotes, camera, controls, avanza, mueve, estado: () => ({ pedAng, ruedaAng, anima, ruedaVel }) };

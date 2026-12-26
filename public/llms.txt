@@ -1,12 +1,11 @@
-# Cenital — Bicicleta de carretera en 3D (113 piezas)
+# Cenital — Bicicleta de carretera en 3D (120 piezas)
 
-> Modelo completo de una bicicleta de carretera hecho en SolidWorks 2020 por Roberto Garcia Sanz: 113 piezas, cada una con su STL para imprimir en 3D, su plano acotado en PDF y su pieza de SolidWorks (.SLDPRT). Descarga gratuita. Todos los derechos reservados: no se permite copiar, redistribuir, modificar ni vender estos archivos sin permiso por escrito del autor.
+> Modelo completo de una bicicleta de carretera hecho en SolidWorks 2020 por Roberto Garcia Sanz: 120 piezas, cada una con su STL para imprimir en 3D, su plano acotado en PDF y su pieza de SolidWorks (.SLDPRT). Descarga gratuita. Todos los derechos reservados: no se permite copiar, redistribuir, modificar ni vender estos archivos sin permiso por escrito del autor.
 
 ## Para personas
 
 - [Bicicleta en 3D](https://cenital.org/bici/): visor con despiece, medidas y descargas de cada pieza.
 - [Visor STL](https://cenital.org/visor/): abre y mide cualquier archivo STL.
-- Descargas completas: [STL de la bici completa](https://cenital.org/descargas/bici/Bici_STL_completa.zip), [STL por piezas](https://cenital.org/descargas/bici/Bici_STL_piezas.zip), [planos PDF](https://cenital.org/descargas/bici/Bici_PDF_planos.zip), [SolidWorks](https://cenital.org/descargas/bici/Bici_SolidWorks.zip).
 
 ## Para agentes de IA
 
