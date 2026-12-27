@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bicicleta realista en 3D: 202 piezas que se mueven</title>
+<meta name="description" content="Bicicleta completa en 3D con 202 piezas, cada una con su color y su material: sillín con muelles, cambio de 8 piñones, cadena de 112 eslabones y frenos que funcionan. Mírala por dentro y muévela.">
+<!-- SEO (generado por genera_seo_bici.py) -->
+<link rel="canonical" href="https://cenital.org/bici/realista/">
+<meta name="author" content="Roberto Garcia Sanz">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Cenital">
+<meta property="og:title" content="Bicicleta realista en 3D: 202 piezas que se mueven">
+<meta property="og:description" content="Bicicleta completa en 3D con 202 piezas, cada una con su color y su material: sillín con muelles, cambio de 8 piñones, cadena de 112 eslabones y frenos que funcionan. Mírala por dentro y muévela.">
+<meta property="og:url" content="https://cenital.org/bici/realista/">
+<meta property="og:image" content="https://cenital.org/og-bici.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "3DModel", "name": "Bicicleta realista en 3D: 202 piezas que se mueven", "description": "Bicicleta completa en 3D con 202 piezas, cada una con su color y su material: sillín con muelles, cambio de 8 piñones, cadena de 112 eslabones y frenos que funcionan. Mírala por dentro y muévela.", "url": "https://cenital.org/bici/realista/", "inLanguage": "es", "author": {"@type": "Person", "name": "Roberto García Sanz"}}</script>
+<style>
+  :root{--bg:#f4f5f7;--card:#fff;--ink:#1d2430;--mut:#667085;--line:#e3e6eb;--acc:#d9480f;--acc2:#fff1ea}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;font:15px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+  header{display:flex;align-items:center;gap:16px;padding:10px 18px;background:var(--card);border-bottom:1px solid var(--line)}
+  header h1{font-size:18px;margin:0;font-weight:650}
+  header .sub{color:var(--mut);font-size:13px}
+  header .sp{flex:1}
+  header a{color:var(--acc);text-decoration:none;font-weight:600;font-size:14px}
+  main{display:grid;grid-template-columns:1fr 360px;height:calc(100% - 55px - 0px)}
+  #vista{position:relative;min-height:0}
+  #lienzo{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  .barra{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px}
+  .barra .fr{touch-action:none;user-select:none;-webkit-user-select:none}
+  .barra label{display:flex;align-items:center;gap:8px;color:var(--mut)}
+  .barra input[type=range]{width:130px;accent-color:var(--acc)}
+  button,.btn{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;cursor:pointer;color:var(--ink);text-decoration:none;display:inline-block}
+  button:hover,.btn:hover{border-color:var(--acc);color:var(--acc)}
+  button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+  .btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+  .btn.p:hover{filter:brightness(1.08);color:#fff}
+  .btn.off{opacity:.45;pointer-events:none}
+  aside{display:flex;flex-direction:column;min-height:0;background:var(--card);border-left:1px solid var(--line)}
+  #buscar{margin:12px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font:inherit}
+  #lista{overflow:auto;flex:1;padding:0 6px 6px}
+  .fila{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 12px 8px;font-size:13px;color:var(--mut)}
+  .fila select{font:inherit;border:1px solid var(--line);border-radius:7px;padding:4px 6px;background:#fff;max-width:150px}
+  #datos{margin:0 12px 8px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fafbfc;font-size:13px}
+  #datos table{width:100%;border-collapse:collapse}#datos td{padding:2px 0}#datos td:last-child{text-align:right;font-weight:600}
+  #medida{position:absolute;top:12px;left:12px;background:#1d2430;color:#fff;border-radius:10px;padding:8px 12px;font-size:13px;z-index:3;max-width:70%}
+  .barra select{font:inherit;border:1px solid var(--line);border-radius:7px;padding:3px 5px;background:#fff}
+  #lista h3{margin:12px 8px 4px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+  .it{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:7px;cursor:pointer;font-size:14px}
+  .it small{color:var(--mut);font-size:12px;white-space:nowrap}
+  .it:hover{background:var(--bg)}
+  .it.sel{background:var(--acc2);color:var(--acc);font-weight:600}
+  #ficha{border-top:1px solid var(--line);padding:12px 14px;background:#fafbfc;min-height:132px}
+  #ficha h2{font-size:16px;margin:0 0 2px}
+  #ficha .m{color:var(--mut);font-size:13px;margin-bottom:8px}
+  #ficha .bt{display:flex;gap:8px;flex-wrap:wrap}
+  #cesta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:8px 14px;border-top:1px solid var(--line);background:var(--acc2);font-size:13px}
+  #cesta[hidden]{display:none}#cesta label{display:flex;gap:4px;align-items:center}
+  #subir{position:fixed;inset:0;background:rgba(20,24,32,.55);display:flex;align-items:center;justify-content:center;z-index:21}
+  #subir[hidden]{display:none}
+  #subir .caja{background:#fff;border-radius:14px;padding:20px 22px;max-width:520px;width:calc(100% - 32px);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+  #subir h2{margin:0 0 8px;font-size:19px}#subir p{margin:8px 0}#subir .peq{font-size:12px;color:var(--mut)}#subir .bt{display:flex;gap:8px;margin-top:12px}
+  #subir input[type=text]{font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+  #comunidad{padding:8px 18px;background:#fafbfc;border-top:1px solid var(--line);font-size:13px}#comunidad a{color:var(--acc)}#comunidad small{color:var(--mut)}
+  #aviso{position:fixed;inset:0;background:rgba(20,24,32,.55);display:flex;align-items:center;justify-content:center;z-index:20}
+  #aviso[hidden]{display:none}
+  #aviso .caja{background:#fff;border-radius:14px;padding:20px 22px;max-width:480px;margin:16px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+  #aviso h2{margin:0 0 8px;font-size:19px}#aviso p{margin:8px 0}#aviso .peq{font-size:12px;color:var(--mut)}
+  #aviso .bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  #carga{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;z-index:5;color:var(--mut);pointer-events:none;font-size:12px}
+  .it.espera span::after{content:' ·';color:var(--mut)}
+  #carga .b{width:200px;height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+  #carga .b i{display:block;height:100%;width:0;background:var(--acc)}
+  #avisoPlanos{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:var(--acc);color:#fff;border-radius:10px;padding:8px 14px;font-size:14px;z-index:3;max-width:90%;text-align:center}
+  #avisoPlanos[hidden]{display:none}
+  #menuPieza{position:absolute;z-index:4;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:12px 14px 12px;display:flex;flex-direction:column;gap:7px;min-width:230px;max-width:290px}
+  #menuPieza[hidden]{display:none}
+  #menuPieza .t{font-weight:650;padding-right:22px}#menuPieza .s{font-size:12px;color:var(--mut);margin-top:-4px}
+  #menuPieza .btn{text-align:left}
+  #menuPieza .x{position:absolute;top:6px;right:6px;border:0;padding:2px 7px;color:var(--mut);background:none}
+  #indice{max-width:1100px;margin:0 auto;padding:24px 18px;background:var(--card)} #indice ul{margin:0;padding:4px 12px 8px 30px} #indice small{color:var(--mut)} #indice a{color:var(--acc)}
+  footer{padding:8px 18px;font-size:12.5px;color:var(--mut);background:var(--card);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+  footer a{color:var(--acc)}
+  #tabs{display:flex;background:var(--card);border-bottom:1px solid var(--line);padding:0 10px}
+  #tabs button{border:0;border-radius:0;padding:10px 18px;font-weight:600;background:#fff;border-bottom:3px solid transparent}
+  #tabs button.on{color:var(--acc);border-bottom-color:var(--acc)}
+  #tabs button[data-t=piezas]{display:none}
+  body[data-tab=descargas] #vista,body[data-tab=descargas] aside{display:none}
+  body[data-tab=descargas] #descargas{display:block;grid-column:1/-1;min-height:0}
+  body[data-tab=descargas] #descargas #indice{max-width:1100px;margin:18px auto 0;padding:12px 6px}
+  .pd{display:none}
+  #indice{display:none}
+  details.g.sub{margin:6px 0 6px 10px;border:0;border-left:2px solid var(--line);border-radius:0}
+  details.g.sub>summary{padding:8px 10px;font-weight:600}
+  .arb{margin-left:8px;border-left:2px solid var(--line)}
+  #descargas{display:none;overflow:auto;padding:12px;background:var(--card)}
+  #descargas h2{font-size:16px;margin:4px 0 8px}
+  #descargas .zips{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+  #descargas .zips .btn{text-align:left}
+  details.g{border:1px solid var(--line);border-radius:10px;margin:0 6px 8px;background:#fff}
+  details.g>summary{cursor:pointer;padding:10px 12px;font-weight:650;font-size:14px;list-style:none}
+  details.g>summary::-webkit-details-marker{display:none}
+  details.g>summary::before{content:"▸  ";color:var(--acc)}
+  details.g[open]>summary::before{content:"▾  "}
+  details.g .fd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 8px;padding:8px 12px;border-top:1px solid var(--line);font-size:14px}
+  details.g .fd span.l{display:flex;gap:12px;white-space:nowrap;margin-left:auto}
+  details.g .fd a{color:var(--acc);font-weight:600}
+  #ctlBtn{display:none}
+  @media(max-width:860px),(max-height:520px){
+    html,body{height:100%;overflow:hidden}
+    header{padding:6px 10px;gap:8px;flex-wrap:wrap}header .sub{display:none}header h1{font-size:16px}
+    header .dl{display:none}
+    #tabs{padding:0}#tabs button{flex:1;padding:11px 4px}#tabs button[data-t=piezas]{display:block}
+    main{display:block;position:relative}
+    #vista,aside,#descargas{position:absolute;inset:0}
+    aside{border:0;display:none}
+    body[data-tab=bici] #vista{display:block}
+    body:not([data-tab=bici]) #vista{visibility:hidden;pointer-events:none}
+    body[data-tab=piezas] aside{display:flex}
+    body[data-tab=descargas] #descargas{display:block}
+    #ctlBtn{display:inline-block;position:absolute;right:10px;bottom:10px;z-index:4}
+    .barra{display:none;bottom:54px;max-height:60%;overflow:auto}
+    body.ctl .barra{display:flex}
+    #comunidad{display:none}
+    footer{display:none}
+    #app{height:100%}
+  }
+  #app{display:flex;flex-direction:column;height:100%}
+  #app main{flex:1;height:auto;min-height:0}
+  @media(max-width:860px){main{grid-template-columns:1fr;grid-template-rows:55% 45%}aside{border-left:0;border-top:1px solid var(--line)}.barra input[type=range]{width:90px}}
+  .ver{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  header .ver a{padding:6px 12px;color:var(--ink);font-weight:500;white-space:nowrap}
+  header .ver a+a{border-left:1px solid var(--line)}
+  header .ver a[aria-current]{background:var(--ink);color:#fff}
+  header .ver a:focus-visible{outline:2px solid var(--acc);outline-offset:-3px}
+  @media(min-width:861px){#tabs{display:none!important}}
+</style>
+</head>
+<body data-tab="bici">
+<div id="app">
+<header> <h1>Bicicleta en 3D</h1><nav class="ver" aria-label="Modelo de bici"><a href="../">Bici clásica</a><a href="./" aria-current=page>Bici realista</a></nav><span class="sub">202 piezas, cada una con su material</span> <span class="sp"></span> <a href="../../visor/">Visor STL</a> </header>
+<nav id="tabs"><button data-t="bici" class="on">🚲 Bici</button><button data-t="piezas">🔩 Piezas</button></nav>
+<main>
+  <section id="vista">
+    <div id="carga"><div id="cargaTxt">Cargando la bici en 3D…</div><div class="b"><i id="prog"></i></div></div>
+    <canvas id="lienzo"></canvas>
+    <div id="medida" hidden></div>
+    <button id="ctlBtn">⚙ Controles</button>
+    <div class="barra">
+      <button id="medir" title="Pulsa dos puntos de la bici para medir la distancia">📏 Medir</button>
+      <label>Corte <select id="corteEje"><option value="">sin corte</option><option value="x">longitudinal (X)</option><option value="y">horizontal (Y)</option><option value="z">transversal (Z)</option></select>
+        <input id="corte" type="range" min="0" max="100" value="50" disabled></label>
+      <label>Despiece <input id="explo" type="range" min="0" max="100" value="0"></label>
+      <label>Dirección <input id="dir" type="range" min="-35" max="35" value="0"></label>
+      <button id="pedal" title="Pedalear sola. También puedes arrastrar una biela o un pedal con el ratón">▶ Pedalear</button>
+      <label title="Vueltas de pedal por minuto">Cadencia <input id="cad" type="range" min="10" max="120" value="60"></label>
+      <button id="frenoD" class="fr" title="Mantén pulsado para frenar. También puedes tirar de la maneta en la bici, o usar la tecla D">✊ Freno delantero</button>
+      <button id="frenoT" class="fr" title="Mantén pulsado para frenar. También puedes tirar de la maneta en la bici, o usar la tecla T">✊ Freno trasero</button>
+      <span id="vel" style="font-variant-numeric:tabular-nums;color:var(--ink);min-width:118px"></span>
+      <span style="flex:1"></span>
+      <button data-v="lat">Lateral</button><button data-v="fre">Frontal</button><button data-v="pla">Planta</button><button data-v="iso">3D</button>
+      <button data-v="fren" title="Acerca la vista a los frenos: cada pulsación cambia entre el delantero y el trasero">Ver frenos</button>
+    </div>
+  </section>
+  <aside>
+    <input id="buscar" type="search" placeholder="Buscar pieza (cuadro, freno, pedal…)" autocomplete="off">
+    <div class="fila">
+      <button id="datosBtn">Datos de la bici</button></div>
+    <div id="datos" hidden></div>
+    <div id="lista"></div>
+    
+    <div id="ficha"><div class="m">Pulsa una pieza de la lista, o en la bici, para ver su material, sus medidas y su peso. Arrastra una biela o un pedal para mover la bici, y mantén pulsada una maneta para frenar.</div></div>
+  </aside>
+  
+</main>
+
+<footer id="pie"></footer>
+</div>
+<section id="indice"> <h2>Piezas de la bicicleta realista</h2> <p>Diseño de Roberto García Sanz. 202 piezas agrupadas por conjunto, con su material y sus medidas.</p> <h3>Freno trasero (27)</h3><ul><li>Chapita del cable trasero <small>(Acero, 76 × 31 × 38 mm)</small></li><li>Zapata moldeada: goma ×2 <small>(Goma, 52 × 40 × 12 mm)</small></li><li>Soporte soldado al tirante <small>(Acero 25CrMo4, 23 × 22 × 16 mm)</small></li><li>Soporte soldado al tirante <small>(Acero 25CrMo4, 29 × 26 × 16 mm)</small></li><li>Brazo que cruza por delante <small>(Aluminio 6061-T6, 51 × 78 × 76 mm)</small></li><li>Muelle: extremo que empuja el brazo ×2 <small>(Acero, 20 × 18 × 12 mm)</small></li><li>Tuerca de la zapata ×2 <small>(Acero inoxidable 304, 12 × 12 × 6 mm)</small></li><li>Cable del freno trasero <small>(Acero inoxidable 304, 25 × 51 × 2 mm)</small></li><li>Grapas de la funda <small>(Aluminio 6061-T6, 129 × 31 × 40 mm)</small></li><li>Zapata moldeada: chapa y espárrago M6 ×2 <small>(Acero, 44 × 32 × 18 mm)</small></li><li>Cable transversal, lado i <small>(Acero inoxidable 304, 16 × 22 × 26 mm)</small></li><li>Terminal de la funda <small>(Latón, 10 × 11 × 7 mm)</small></li><li>Cuerpo de la maneta trasera <small>(Aluminio 6061-T6, 99 × 32 × 54 mm)</small></li><li>Tensor del cable <small>(Aluminio 6061-T6, 15 × 16 × 27 mm)</small></li><li>Yugo <small>(Acero inoxidable 304, 13 × 23 × 27 mm)</small></li><li>Tornillo eje de la palanca <small>(Acero inoxidable 304, 12 × 21 × 12 mm)</small></li><li>Muelle de recuperación ×2 <small>(Acero, 12 × 14 × 14 mm)</small></li><li>Tornillo M5x16 de la maneta <small>(Acero inoxidable 304, 9 × 20 × 9 mm)</small></li><li>Tornillo que aprieta el cable <small>(Acero inoxidable 304, 12 × 13 × 10 mm)</small></li><li>Pasador del cable <small>(Latón, 7 × 7 × 7 mm)</small></li><li>Cable dentro de la maneta <small>(Acero inoxidable 304, 7 × 8 × 52 mm)</small></li><li>Funda del freno trasero <small>(PVC, 632 × 238 × 198 mm)</small></li><li>Palanca del freno trasero <small>(Aluminio 6061-T6, 48 × 23 × 112 mm)</small></li><li>Tornillo M6 del eje del brazo ×2 <small>(Acero inoxidable 304, 18 × 16 × 12 mm)</small></li><li>Cable transversal, centro <small>(Acero inoxidable 304, 3 × 5 × 25 mm)</small></li><li>Brazo que cruza por detrás <small>(Aluminio 6061-T6, 57 × 74 × 76 mm)</small></li><li>Cable transversal, lado d <small>(Acero inoxidable 304, 10 × 26 × 26 mm)</small></li></ul><h3>Freno delantero (26)</h3><ul><li>Pivote de freno atornillado M10x1 <small>(Acero 42CrMo4, 31 × 20 × 16 mm)</small></li><li>Zapata moldeada: goma ×2 <small>(Goma, 54 × 31 × 12 mm)</small></li><li>Cable transversal, lado i <small>(Acero inoxidable 304, 12 × 24 × 26 mm)</small></li><li>Tuerca de la zapata ×2 <small>(Acero inoxidable 304, 12 × 12 × 6 mm)</small></li><li>Pivote de freno atornillado M10x1 <small>(Acero 42CrMo4, 37 × 23 × 16 mm)</small></li><li>Brazo que cruza por delante <small>(Aluminio 6061-T6, 36 × 85 × 76 mm)</small></li><li>Zapata moldeada: chapa y espárrago M6 ×2 <small>(Acero, 47 × 24 × 18 mm)</small></li><li>Muelle: extremo que empuja el brazo ×2 <small>(Acero, 16 × 20 × 12 mm)</small></li><li>Chapita del cable <small>(Acero, 62 × 21 × 35 mm)</small></li><li>Tensor del cable <small>(Aluminio 6061-T6, 15 × 16 × 27 mm)</small></li><li>Tornillo eje de la palanca <small>(Acero inoxidable 304, 12 × 21 × 12 mm)</small></li><li>Funda del cable <small>(PVC, 54 × 131 × 198 mm)</small></li><li>Cuerpo de la maneta delantera <small>(Aluminio 6061-T6, 99 × 32 × 54 mm)</small></li><li>Palanca del freno delantero <small>(Aluminio 6061-T6, 48 × 23 × 112 mm)</small></li><li>Cable de freno <small>(Acero inoxidable 304, 32 × 131 × 2 mm)</small></li><li>Tornillo M6 del eje del brazo ×2 <small>(Acero inoxidable 304, 18 × 14 × 12 mm)</small></li><li>Cable dentro de la maneta <small>(Acero inoxidable 304, 7 × 8 × 52 mm)</small></li><li>Muelle de recuperación ×2 <small>(Acero, 10 × 14 × 14 mm)</small></li><li>Yugo <small>(Acero inoxidable 304, 8 × 24 × 27 mm)</small></li><li>Cable transversal, centro <small>(Acero inoxidable 304, 3 × 5 × 25 mm)</small></li><li>Tornillo M5x16 de la maneta <small>(Acero inoxidable 304, 9 × 20 × 9 mm)</small></li><li>Pasador del cable <small>(Latón, 7 × 7 × 7 mm)</small></li><li>Brazo que cruza por detrás <small>(Aluminio 6061-T6, 42 × 82 × 76 mm)</small></li><li>Tornillo que aprieta el cable <small>(Acero inoxidable 304, 11 × 11 × 10 mm)</small></li><li>Cable transversal, lado d <small>(Acero inoxidable 304, 7 × 27 × 26 mm)</small></li><li>Terminal de la funda <small>(Latón, 9 × 10 × 7 mm)</small></li></ul><h3>Rueda trasera (18)</h3><ul><li>Eje trasero hueco <small>(Acero, 10 × 10 × 175 mm)</small></li><li>Llanta trasera <small>(Aluminio 6061-T6, 622 × 622 × 20 mm)</small></li><li>Radios del lado de los piñones <small>(Acero inoxidable 304, 583 × 583 × 23 mm)</small></li><li>Radios del lado izquierdo <small>(Acero inoxidable 304, 587 × 587 × 47 mm)</small></li><li>Buje trasero <small>(Aluminio 6061-T6, 50 × 50 × 76 mm)</small></li><li>Muelle cónico del cierre ×2 <small>(Acero inoxidable 304, 13 × 13 × 2 mm)</small></li><li>Contratuerca del eje ×2 <small>(Acero, 20 × 17 × 5 mm)</small></li><li>Cubierta <small>(Goma, 668 × 668 × 25 mm)</small></li><li>Tapón de la válvula <small>(ABS, 15 × 15 × 10 mm)</small></li><li>Cuerpo del cierre rápido <small>(Aluminio 6061-T6, 19 × 19 × 19 mm)</small></li><li>Raya blanca de la cubierta ×2 <small>(Goma, 642 × 642 × 1 mm)</small></li><li>Válvula Schrader <small>(Latón, 37 × 48 × 13 mm)</small></li><li>Palanca del cierre rápido <small>(Aluminio 6061-T6, 64 × 37 × 10 mm)</small></li><li>Varilla del cierre rápido <small>(Acero inoxidable 304, 5 × 5 × 205 mm)</small></li><li>Tuerca del cierre rápido <small>(Aluminio 6061-T6, 19 × 19 × 12 mm)</small></li><li>Tapa izquierda del buje <small>(Acero, 24 × 24 × 4 mm)</small></li><li>Tapa derecha del buje <small>(Acero, 24 × 24 × 2 mm)</small></li><li>Rodamiento del buje ×2 <small>(Acero, 26 × 26 × 8 mm)</small></li></ul><h3>Transmisión (25)</h3><ul><li>Cartucho de pedalier: eje <small>(Acero 42CrMo4, 20 × 20 × 113 mm)</small></li><li>Cartucho de pedalier: cuerpo <small>(Aluminio 6061-T6, 30 × 30 × 50 mm)</small></li><li>Cartucho de pedalier: rodamiento ×2 <small>(Acero, 30 × 30 × 7 mm)</small></li><li>Cartucho de pedalier: cazoleta ×2 <small>(Aluminio 6061-T6, 39 × 39 × 18 mm)</small></li><li>Núcleo del cassette <small>(Acero, 35 × 35 × 39 mm)</small></li><li>Piñón de 17 dientes <small>(Acero, 75 × 75 × 2 mm)</small></li><li>Piñón de 24 dientes <small>(Acero, 104 × 104 × 2 mm)</small></li><li>Piñón de 21 dientes <small>(Acero, 92 × 92 × 2 mm)</small></li><li>Piñón de 19 dientes <small>(Acero, 84 × 84 × 2 mm)</small></li><li>Piñón de 28 dientes <small>(Acero, 120 × 120 × 2 mm)</small></li><li>Piñón de 11 dientes <small>(Acero, 51 × 50 × 2 mm)</small></li><li>Piñón de 15 dientes <small>(Acero, 67 × 67 × 2 mm)</small></li><li>Piñón de 13 dientes <small>(Acero, 59 × 59 × 2 mm)</small></li><li>Pedal derecho <small>(Aluminio 6061-T6, 67 × 29 × 72 mm)</small></li><li>Eje del pedal derecho <small>(Acero, 18 × 18 × 79 mm)</small></li><li>Pedal izquierdo <small>(Aluminio 6061-T6, 67 × 28 × 72 mm)</small></li><li>Eje del pedal izquierdo <small>(Acero, 18 × 18 × 79 mm)</small></li><li>Biela izquierda <small>(Aluminio 6061-T6, 208 × 38 × 27 mm)</small></li><li>Tapón de biela ×2 <small>(ABS, 22 × 22 × 2 mm)</small></li><li>Biela derecha <small>(Aluminio 6061-T6, 234 × 90 × 27 mm)</small></li><li>Tornillo de biela M8 ×2 <small>(Acero, 17 × 17 × 23 mm)</small></li><li>Tornillo de plato <small>(Acero, 88 × 88 × 12 mm)</small></li><li>Plato de 42 dientes <small>(Aluminio 7075-T6, 175 × 175 × 4 mm)</small></li><li>Rodamientos del pedal ×2 <small>(Acero, 22 × 22 × 62 mm)</small></li><li>Cadena de 112 eslabones <small>(Acero, 557 × 221 × 6 mm)</small></li></ul><h3>Cuadro (2)</h3><ul><li>Puente de los tirantes <small>(Acero, 23 × 22 × 54 mm)</small></li><li>Cuadro <small>(Acero, 866 × 552 × 174 mm)</small></li></ul><h3>Rueda delantera (10)</h3><ul><li>Muelle cónico del cierre ×2 <small>(Acero inoxidable 304, 13 × 13 × 2 mm)</small></li><li>Válvula Schrader <small>(Latón, 40 × 46 × 13 mm)</small></li><li>Raya blanca de la cubierta ×2 <small>(Goma, 642 × 642 × 1 mm)</small></li><li>Tapón de la válvula <small>(ABS, 15 × 15 × 10 mm)</small></li><li>Cuerpo del cierre rápido <small>(Aluminio 6061-T6, 19 × 19 × 19 mm)</small></li><li>Llanta, radios y buje delanteros <small>(Aluminio 6061-T6, 622 × 622 × 110 mm)</small></li><li>Tuerca del cierre rápido <small>(Aluminio 6061-T6, 19 × 19 × 12 mm)</small></li><li>Palanca del cierre rápido <small>(Aluminio 6061-T6, 65 × 24 × 10 mm)</small></li><li>Varilla del cierre rápido <small>(Acero inoxidable 304, 5 × 5 × 136 mm)</small></li><li>Cubierta <small>(Goma, 668 × 668 × 25 mm)</small></li></ul><h3>Sillín y tija (16)</h3><ul><li>Tija <small>(Aluminio 6061-T6, 101 × 242 × 60 mm)</small></li><li>Bisagra del asiento <small>(Acero, 30 × 19 × 26 mm)</small></li><li>Copa superior del muelle ×2 <small>(Acero, 21 × 8 × 21 mm)</small></li><li>Muelle del sillín ×2 <small>(Acero de muelle, 35 × 44 × 32 mm)</small></li><li>Taco de la bisagra <small>(Acero, 25 × 16 × 19 mm)</small></li><li>Tornillo M8 con arandela <small>(Acero inoxidable 304, 16 × 36 × 16 mm)</small></li><li>Pasador de la bisagra <small>(Acero inoxidable 304, 9 × 9 × 30 mm)</small></li><li>Raíles <small>(Acero 34CrMo4, 170 × 32 × 98 mm)</small></li><li>Puente trasero <small>(Acero, 37 × 24 × 124 mm)</small></li><li>Placa superior del amarre <small>(Aluminio 6061-T6, 41 × 12 × 60 mm)</small></li><li>Asiento caramelo <small>(Espuma con funda, 257 × 70 × 236 mm)</small></li><li>Base rígida <small>(Nailon PA12, 253 × 31 × 232 mm)</small></li><li>Abrazadera de la tija <small>(Aluminio 6061-T6, 52 × 28 × 37 mm)</small></li><li>Casquillo reductor de la tija <small>(Aluminio 6061-T6, 47 × 71 × 30 mm)</small></li><li>Tornillo M6x20 de la abrazadera <small>(Acero inoxidable 304, 10 × 10 × 26 mm)</small></li><li>Tuerca M6 de la abrazadera <small>(Acero inoxidable 304, 11 × 11 × 5 mm)</small></li></ul><h3>Dirección (11)</h3><ul><li>Puño izquierdo <small>(Goma, 48 × 46 × 134 mm)</small></li><li>Puño derecho <small>(Goma, 48 × 46 × 134 mm)</small></li><li>Cono inferior <small>(Acero, 37 × 14 × 38 mm)</small></li><li>Cono superior <small>(Acero, 39 × 25 × 40 mm)</small></li><li>Cazoleta inferior <small>(Acero, 40 × 25 × 40 mm)</small></li><li>Potencia <small>(Aluminio 6061-T6, 102 × 78 × 50 mm)</small></li><li>Puntera derecha de la horquilla <small>(Aluminio 6061-T6, 47 × 71 × 8 mm)</small></li><li>Horquilla <small>(Aluminio 6061-T6, 237 × 589 × 126 mm)</small></li><li>Cazoleta superior <small>(Acero, 43 × 24 × 41 mm)</small></li><li>Contratuerca <small>(Acero, 36 × 18 × 36 mm)</small></li><li>Puntera izquierda de la horquilla <small>(Aluminio 6061-T6, 47 × 71 × 8 mm)</small></li></ul><h3>Cambio (37)</h3><ul><li>Patilla del cambio <small>(Aluminio 6061-T6, 28 × 48 × 8 mm)</small></li><li>Manillar <small>(Aluminio 6061-T6, 63 × 85 × 759 mm)</small></li><li>Cable del cambio, tramo recto en el mando <small>(Acero inoxidable 304, 3 × 2 × 14 mm)</small></li><li>Tornillo M5x12 del mando <small>(Acero inoxidable 304, 9 × 6 × 9 mm)</small></li><li>Funda del cable del cambio <small>(PVC, 953 × 704 × 186 mm)</small></li><li>Pasador del cambio ×4 <small>(Acero, 10 × 23 × 23 mm)</small></li><li>Bieleta con amarre del cable <small>(Aluminio 6061-T6, 68 × 37 × 28 mm)</small></li><li>Muelle de retorno del cambio <small>(Acero de muelle, 38 × 19 × 14 mm)</small></li><li>Tornillo de la patilla M10x1 <small>(Acero, 18 × 18 × 26 mm)</small></li><li>Cuerpo superior del cambio <small>(Aluminio 6061-T6, 64 × 61 × 61 mm)</small></li><li>Bieleta del cambio <small>(Aluminio 6061-T6, 66 × 37 × 28 mm)</small></li><li>Cuerpo inferior del cambio <small>(Aluminio 6061-T6, 54 × 38 × 34 mm)</small></li><li>Placa exterior de la jaula <small>(Aluminio 6061-T6, 73 × 132 × 2 mm)</small></li><li>Tornillo de ajuste del cambio <small>(Acero, 14 × 11 × 6 mm)</small></li><li>Tornillo de roldana M5 <small>(Acero inoxidable 304, 9 × 9 × 15 mm)</small></li><li>Roldana de 11 dientes <small>(POM, 49 × 48 × 7 mm)</small></li><li>Casquillo de roldana ×2 <small>(Bronce, 8 × 8 × 10 mm)</small></li><li>Placa interior de la jaula <small>(Aluminio 6061-T6, 42 × 116 × 2 mm)</small></li><li>Brazo del cable <small>(Nailon, 31 × 33 × 11 mm)</small></li><li>Tornillo de la jaula M6 <small>(Acero, 11 × 11 × 21 mm)</small></li><li>Tornillo de roldana M5 <small>(Acero inoxidable 304, 9 × 9 × 16 mm)</small></li><li>Cable del cambio en el anclaje <small>(Acero inoxidable 304, 22 × 25 × 21 mm)</small></li><li>Tornillo de ajuste del cambio ×2 <small>(Acero, 6 × 11 × 11 mm)</small></li><li>Cable del cambio, salida <small>(Acero inoxidable 304, 12 × 14 × 12 mm)</small></li><li>Cable del cambio por el brazo <small>(Acero inoxidable 304, 20 × 43 × 6 mm)</small></li><li>Muelle de la jaula <small>(Acero de muelle, 23 × 23 × 12 mm)</small></li><li>Tornillo de anclaje del cable <small>(Acero inoxidable 304, 9 × 12 × 12 mm)</small></li><li>Tensor de barril <small>(Aluminio 6061-T6, 9 × 17 × 9 mm)</small></li><li>Roldana de 11 dientes <small>(POM, 48 × 48 × 7 mm)</small></li><li>Palanca del cambio <small>(Nailon PA12, 58 × 12 × 26 mm)</small></li><li>Grapas del cable del cambio <small>(Aluminio 6061-T6, 502 × 278 × 84 mm)</small></li><li>Tambor del mando <small>(POM, 28 × 20 × 28 mm)</small></li><li>Cable del cambio en el tambor <small>(Acero inoxidable 304, 21 × 6 × 17 mm)</small></li><li>Mando del cambio <small>(Aluminio 6061-T6, 54 × 52 × 40 mm)</small></li><li>Corona de 8 muescas <small>(Acero de muelle, 28 × 7 × 28 mm)</small></li><li>Tornillo M5x12 del eje del mando <small>(Acero inoxidable 304, 10 × 18 × 10 mm)</small></li><li>Bola y muelle del mando <small>(Acero inoxidable 304, 2 × 2 × 7 mm)</small></li></ul> </section></div></div>
+<script type="importmap">{"imports":{"three":"../lib/three.module.js"}}</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

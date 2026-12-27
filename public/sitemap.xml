@@ -8,6 +8,12 @@
     <image:image><image:loc>https://cenital.org/og-bici.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://cenital.org/bici/realista/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://cenital.org/visor/</loc>
     <lastmod>2026-11-05</lastmod>
     <changefreq>monthly</changefreq>
