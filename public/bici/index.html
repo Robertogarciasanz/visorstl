@@ -133,7 +133,7 @@
   #app{display:flex;flex-direction:column;height:100%}
   #app main{flex:1;height:auto;min-height:0}
   @media(max-width:860px){main{grid-template-columns:1fr;grid-template-rows:55% 45%}aside{border-left:0;border-top:1px solid var(--line)}.barra input[type=range]{width:90px}}
-  .ver{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .ver{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:8px;overflow:hidden}
   header .ver a{padding:6px 12px;color:var(--ink);font-weight:500;white-space:nowrap}
   header .ver a+a{border-left:1px solid var(--line)}
   header .ver a[aria-current]{background:var(--ink);color:#fff}
@@ -143,7 +143,7 @@
 <body data-tab="bici">
 <div id="app">
 <header>
-  <h1>Bicicleta en 3D</h1><nav class="ver" aria-label="Modelo de bici"><a href="./" aria-current=page>Bici clásica</a><a href="realista/">Bici realista</a></nav><span class="sub">120 piezas · frenos que funcionan · los STL de la versión anterior, a la venta en Cults3D · todos los derechos reservados</span>
+  <h1>Bicicleta en 3D</h1><nav class="ver" aria-label="Modelo de bici"><a href="./" aria-current=page>Bici clásica</a><a href="realista/">Bici realista</a><a href="../moto/">Moto eléctrica</a></nav><span class="sub">120 piezas · frenos que funcionan · los STL de la versión anterior, a la venta en Cults3D · todos los derechos reservados</span>
   <span class="sp"></span>
   <a class="btn p" href="https://cults3d.com/es/modelo-3d/juegos/complete-bicycle-3d-model-113-printable-parts" target="_blank" rel="noopener">🛒 Comprar los STL en Cults3D</a>
   <button id="colaborarBtn">💡 Cómo colaborar</button>

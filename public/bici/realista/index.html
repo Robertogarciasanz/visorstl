@@ -133,7 +133,7 @@
   #app{display:flex;flex-direction:column;height:100%}
   #app main{flex:1;height:auto;min-height:0}
   @media(max-width:860px){main{grid-template-columns:1fr;grid-template-rows:55% 45%}aside{border-left:0;border-top:1px solid var(--line)}.barra input[type=range]{width:90px}}
-  .ver{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .ver{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:8px;overflow:hidden}
   header .ver a{padding:6px 12px;color:var(--ink);font-weight:500;white-space:nowrap}
   header .ver a+a{border-left:1px solid var(--line)}
   header .ver a[aria-current]{background:var(--ink);color:#fff}
@@ -143,7 +143,7 @@
 </head>
 <body data-tab="bici">
 <div id="app">
-<header> <h1>Bicicleta en 3D</h1><nav class="ver" aria-label="Modelo de bici"><a href="../">Bici clásica</a><a href="./" aria-current=page>Bici realista</a></nav><span class="sub">202 piezas, cada una con su material</span> <span class="sp"></span> <a href="../../visor/">Visor STL</a> </header>
+<header> <h1>Bicicleta en 3D</h1><nav class="ver" aria-label="Modelo de bici"><a href="../">Bici clásica</a><a href="./" aria-current=page>Bici realista</a><a href="../../moto/">Moto eléctrica</a></nav><span class="sub">202 piezas, cada una con su material</span> <span class="sp"></span> <a href="../../visor/">Visor STL</a> </header>
 <nav id="tabs"><button data-t="bici" class="on">🚲 Bici</button><button data-t="piezas">🔩 Piezas</button></nav>
 <main>
   <section id="vista">
